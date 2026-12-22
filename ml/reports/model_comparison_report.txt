@@ -1,0 +1,91 @@
+================================================================================
+AI-SOC: MACHINE LEARNING THREAT DETECTION - MODEL COMPARISON REPORT
+================================================================================
+
+Evaluation Protocol:
+  - Dataset: CIC-IDS2017 Preprocessed
+  - Same Stratified Train/Test Split (80% Train / 20% Test)
+  - SMOTE applied ONLY on Training Data; Test set is authentic and untouched.
+
+Model                  | Accuracy  | Macro F1  | Macro Prec | Macro Rec | MCC      | ROC-AUC 
+----------------------------------------------------------------------------------------
+Logistic Regression    |    99.93% |    99.93% |     99.93% |    99.93% |   0.9992 |      1.0
+Random Forest          |    99.97% |    99.97% |     99.97% |    99.97% |   0.9996 |      1.0
+XGBoost                |   100.00% |   100.00% |    100.00% |   100.00% |   1.0000 |      1.0
+----------------------------------------------------------------------------------------
+
+MODEL: Logistic Regression
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  - Accuracy:                        99.93%
+  - Macro F1-Score:                  99.93%
+  - Weighted F1-Score:               99.93%
+  - Matthews Correlation Coeff (MCC):0.9992
+  - ROC-AUC (One-vs-Rest Macro):     1.0
+
+  Per-Class Performance:
+    * BENIGN          : Precision=1.0000, Recall=0.9967, F1=0.9983, Support=600.0
+    * Botnet          : Precision=0.9983, Recall=1.0000, F1=0.9992, Support=600.0
+    * BruteForce      : Precision=0.9983, Recall=1.0000, F1=0.9992, Support=600.0
+    * DoS             : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+    * PortScan        : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+
+  Confusion Matrix (Rows = Actual, Columns = Predicted):
+          BENIGN      Botnet  BruteForce         DoS    PortScan
+    BENIGN    :        598         1         1         0         0
+    Botnet    :          0       600         0         0         0
+    BruteForce:          0         0       600         0         0
+    DoS       :          0         0         0       600         0
+    PortScan  :          0         0         0         0       600
+
+================================================================================
+
+MODEL: Random Forest
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  - Accuracy:                        99.97%
+  - Macro F1-Score:                  99.97%
+  - Weighted F1-Score:               99.97%
+  - Matthews Correlation Coeff (MCC):0.9996
+  - ROC-AUC (One-vs-Rest Macro):     1.0
+
+  Per-Class Performance:
+    * BENIGN          : Precision=1.0000, Recall=0.9983, F1=0.9992, Support=600.0
+    * Botnet          : Precision=0.9983, Recall=1.0000, F1=0.9992, Support=600.0
+    * BruteForce      : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+    * DoS             : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+    * PortScan        : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+
+  Confusion Matrix (Rows = Actual, Columns = Predicted):
+          BENIGN      Botnet  BruteForce         DoS    PortScan
+    BENIGN    :        599         1         0         0         0
+    Botnet    :          0       600         0         0         0
+    BruteForce:          0         0       600         0         0
+    DoS       :          0         0         0       600         0
+    PortScan  :          0         0         0         0       600
+
+================================================================================
+
+MODEL: XGBoost
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  - Accuracy:                        100.00%
+  - Macro F1-Score:                  100.00%
+  - Weighted F1-Score:               100.00%
+  - Matthews Correlation Coeff (MCC):1.0000
+  - ROC-AUC (One-vs-Rest Macro):     1.0
+
+  Per-Class Performance:
+    * BENIGN          : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+    * Botnet          : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+    * BruteForce      : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+    * DoS             : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+    * PortScan        : Precision=1.0000, Recall=1.0000, F1=1.0000, Support=600.0
+
+  Confusion Matrix (Rows = Actual, Columns = Predicted):
+          BENIGN      Botnet  BruteForce         DoS    PortScan
+    BENIGN    :        600         0         0         0         0
+    Botnet    :          0       600         0         0         0
+    BruteForce:          0         0       600         0         0
+    DoS       :          0         0         0       600         0
+    PortScan  :          0         0         0         0       600
+
+================================================================================
+

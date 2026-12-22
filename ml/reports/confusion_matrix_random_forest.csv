@@ -1,0 +1,6 @@
+,Pred_BENIGN,Pred_Botnet,Pred_BruteForce,Pred_DoS,Pred_PortScan
+True_BENIGN,599,1,0,0,0
+True_Botnet,0,600,0,0,0
+True_BruteForce,0,0,600,0,0
+True_DoS,0,0,0,600,0
+True_PortScan,0,0,0,0,600

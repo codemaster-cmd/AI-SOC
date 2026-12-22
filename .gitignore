@@ -1,0 +1,53 @@
+# Sensitive information and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials.json
+
+# Datasets and private data
+datasets/
+data/
+
+# Trained ML models
+models/
+*.pkl
+*.joblib
+*.h5
+*.onnx
+*.pt
+*.pth
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python dependencies and cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mpl_cache/
+
+# Frontend dependencies
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Unnecessary backend npm file
+backend/package-lock.json

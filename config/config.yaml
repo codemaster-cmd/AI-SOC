@@ -1,0 +1,34 @@
+﻿# Global Project Configuration
+project_name: "AI-Powered SOC"
+version: "1.0.0"
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  samples_dir: "data/samples"
+  saved_models_dir: "models/saved_models"
+  encoders_dir: "models/encoders"
+  metrics_dir: "models/metrics"
+
+ml:
+  # Supported attack labels in CIC-IDS2017 classification
+  target_column: "Label"
+  benign_label: "BENIGN"
+  attack_classes:
+    - "BENIGN"
+    - "DoS"
+    - "PortScan"
+    - "BruteForce"
+    - "Botnet"
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  confidence_threshold: 0.65
+
+mongodb:
+  uri: "mongodb://localhost:27017"
+  database: "ai_soc_db"
+
+api:
+  host: "127.0.0.1"
+  port: 8000

@@ -1,0 +1,102 @@
+﻿{
+  "playbooks": {
+    "Impact": [
+      {
+        "strategy_id": "DOS_MITIGATE_EDGE",
+        "action_name": "Block Source IP on Edge Gateway",
+        "action_type": "FIREWALL_BLOCK_SOURCE",
+        "description": "Add drop rule on perimeter firewall targeting the attacker source IP.",
+        "target_entity": "source_ip",
+        "base_efficacy": 95.0,
+        "base_blast_radius": 2.0,
+        "command_template": "iptables -A INPUT -s {source_ip} -j DROP"
+      },
+      {
+        "strategy_id": "DOS_RATE_LIMIT",
+        "action_name": "Apply Dynamic Rate Limiting",
+        "action_type": "TRAFFIC_SHAPING",
+        "description": "Enforce rate limit of 100 req/min on target port to prevent volumetric saturation.",
+        "target_entity": "destination_port",
+        "base_efficacy": 80.0,
+        "base_blast_radius": 15.0,
+        "command_template": "iptables -A INPUT -p tcp --dport {destination_port} -m limit --limit 100/minute -j ACCEPT"
+      },
+      {
+        "strategy_id": "DOS_ISOLATE_HOST",
+        "action_name": "Isolate Target Host from Network",
+        "action_type": "HOST_ISOLATION",
+        "description": "Disconnect target host from all network subnets to preserve system integrity.",
+        "target_entity": "destination_ip",
+        "base_efficacy": 99.0,
+        "base_blast_radius": 85.0,
+        "command_template": "ip link set dev eth0 down"
+      }
+    ],
+    "Discovery": [
+      {
+        "strategy_id": "SCAN_BLOCK_SOURCE",
+        "action_name": "Drop Scanner Source IP",
+        "action_type": "FIREWALL_BLOCK_SOURCE",
+        "description": "Block inbound packets from scanner IP across all ports.",
+        "target_entity": "source_ip",
+        "base_efficacy": 90.0,
+        "base_blast_radius": 1.0,
+        "command_template": "iptables -A INPUT -s {source_ip} -j DROP"
+      },
+      {
+        "strategy_id": "SCAN_TARPIT",
+        "action_name": "Redirect Scanner Traffic to Tarpit",
+        "action_type": "HONEYPOT_REDIRECT",
+        "description": "Slow down reconnaissance by keeping connection sockets hanging.",
+        "target_entity": "source_ip",
+        "base_efficacy": 75.0,
+        "base_blast_radius": 5.0,
+        "command_template": "iptables -A INPUT -s {source_ip} -p tcp -j TARPIT"
+      }
+    ],
+    "Credential Access": [
+      {
+        "strategy_id": "BRUTE_LOCK_IP",
+        "action_name": "Temporary IP Ban (Fail2Ban Style)",
+        "action_type": "IP_JAIL",
+        "description": "Temporarily reject authentication requests from source IP for 2 hours.",
+        "target_entity": "source_ip",
+        "base_efficacy": 92.0,
+        "base_blast_radius": 5.0,
+        "command_template": "fail2ban-client set sshd banip {source_ip}"
+      },
+      {
+        "strategy_id": "BRUTE_FORCE_MFA",
+        "action_name": "Enforce Mandatory Step-Up MFA",
+        "action_type": "AUTH_POLICY_UPDATE",
+        "description": "Require multi-factor authorization challenge for target account/service.",
+        "target_entity": "destination_ip",
+        "base_efficacy": 85.0,
+        "base_blast_radius": 10.0,
+        "command_template": "security-cli enforce-mfa --service ssh --host {destination_ip}"
+      }
+    ],
+    "Command and Control": [
+      {
+        "strategy_id": "C2_NULL_ROUTE",
+        "action_name": "Null Route C2 Destination IP",
+        "action_type": "BGP_BLACKHOLE",
+        "description": "Blackhole outbound traffic to external C2 address via kernel route.",
+        "target_entity": "destination_ip",
+        "base_efficacy": 98.0,
+        "base_blast_radius": 10.0,
+        "command_template": "ip route add blackhole {destination_ip}"
+      },
+      {
+        "strategy_id": "C2_ISOLATE_INFECTED_HOST",
+        "action_name": "Quarantine Compromised Internal Host",
+        "action_type": "HOST_ISOLATION",
+        "description": "Isolate host communicating with C2 infrastructure to contain lateral movement.",
+        "target_entity": "source_ip",
+        "base_efficacy": 99.0,
+        "base_blast_radius": 70.0,
+        "command_template": "security-cli isolate --host {source_ip}"
+      }
+    ]
+  }
+}

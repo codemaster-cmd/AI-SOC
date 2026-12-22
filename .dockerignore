@@ -1,0 +1,20 @@
+# Python caches & tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mpl_cache/
+.env
+
+# Large raw/processed datasets not required at inference runtime
+datasets/
+data/raw/
+data/processed/
+
+# Frontend build artifacts & dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Git & IDE
+.git/
+.vscode/
+.idea/

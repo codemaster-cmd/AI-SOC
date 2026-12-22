@@ -1,0 +1,18 @@
+﻿# Multi-Criteria Decision Engine Weights & Thresholds
+# All weights are normalized to sum to 1.0 during calculation
+
+weights:
+  threat_severity_weight: 0.30
+  confidence_weight: 0.20
+  business_impact_weight: 0.30
+  disruption_penalty_weight: 0.20
+
+thresholds:
+  # Minimum composite score to recommend an aggressive response
+  high_confidence_action_threshold: 75.0
+  # Minimum score required for automated response eligibility (otherwise analyst review mandatory)
+  auto_approval_threshold: 85.0
+  # Alert severity thresholds based on BIA and threat level
+  critical_alert_threshold: 80.0
+  high_alert_threshold: 60.0
+  medium_alert_threshold: 40.0

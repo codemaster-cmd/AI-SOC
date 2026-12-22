@@ -1,0 +1,29 @@
+paths:
+  raw_data_dir: datasets/raw
+  processed_data_dir: data/processed
+  encoders_dir: models/encoders
+  logs_dir: logs
+dataset:
+  target_column: Label
+  irrelevant_columns:
+  - Flow ID
+  - Source IP
+  - Src IP
+  - Destination IP
+  - Dst IP
+  - Timestamp
+  - Source Port
+  - Src Port
+  - External IP
+preprocessing:
+  remove_duplicates: true
+  handle_inf_nan: true
+  nan_impute_strategy: median
+  test_size: 0.2
+  random_state: 42
+  feature_scaling: true
+  scaler_type: standard
+  apply_smote: true
+  smote_k_neighbors: 5
+  smote_sampling_strategy: auto
+  max_rows_per_file: null

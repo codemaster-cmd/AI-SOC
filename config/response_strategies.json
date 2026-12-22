@@ -1,0 +1,80 @@
+{
+  "STRATEGY_NOTICE": "PROTOTYPE CONFIGURATION VALUES: These response strategies and numerical metrics (mitigation_strength, containment_capability, estimated_attack_stopping_probability) are configurable academic prototype parameters for AI-SOC decision simulation. They are NOT measured ML predictions, nor do they execute real system actions.",
+  "strategies": [
+    {
+      "strategy_id": "STRAT-BLOCK-IP",
+      "name": "Perimeter Firewall Source IP Block",
+      "action_type": "BLOCK_IP",
+      "description": "Inject temporary drop rule on border router / edge gateway targeting the adversary source IP address.",
+      "applicable_attack_types": ["DoS", "PortScan", "BruteForce", "Botnet", "WebAttack", "Phishing"],
+      "applicable_asset_types": ["*"],
+      "mitigation_strength": 85.0,
+      "containment_capability": 90.0,
+      "estimated_attack_stopping_probability": 0.88,
+      "simulated_command": "iptables -I INPUT -s {source_ip} -j DROP",
+      "target_entity": "source_ip",
+      "operational_overhead": "LOW",
+      "disruption_risk": "LOW"
+    },
+    {
+      "strategy_id": "STRAT-RATE-LIMIT",
+      "name": "Dynamic Ingress Traffic Rate Limiting",
+      "action_type": "RATE_LIMIT",
+      "description": "Apply token-bucket rate limiting (100 req/min) on target service port to mitigate resource starvation while maintaining service availability.",
+      "applicable_attack_types": ["DoS", "PortScan", "BruteForce", "WebAttack"],
+      "applicable_asset_types": ["Gateway", "Server", "Database"],
+      "mitigation_strength": 65.0,
+      "containment_capability": 70.0,
+      "estimated_attack_stopping_probability": 0.74,
+      "simulated_command": "tc qdisc add dev eth0 root tbf rate 10mbit burst 32kbit latency 400ms",
+      "target_entity": "destination_port",
+      "operational_overhead": "LOW",
+      "disruption_risk": "MEDIUM"
+    },
+    {
+      "strategy_id": "STRAT-ISOLATE-HOST",
+      "name": "Full Network Segment Host Isolation",
+      "action_type": "ISOLATE_HOST",
+      "description": "Sever target host network interfaces to contain active malware execution, command-and-control beaconing, or ransomware propagation.",
+      "applicable_attack_types": ["Botnet", "Ransomware", "Lateral Movement", "DoS"],
+      "applicable_asset_types": ["Server", "Workstation", "Database"],
+      "mitigation_strength": 98.0,
+      "containment_capability": 99.0,
+      "estimated_attack_stopping_probability": 0.96,
+      "simulated_command": "ip link set dev eth0 down && systemctl stop network",
+      "target_entity": "destination_ip",
+      "operational_overhead": "HIGH",
+      "disruption_risk": "CRITICAL"
+    },
+    {
+      "strategy_id": "STRAT-DISABLE-ACCOUNT",
+      "name": "Suspend Compromised User Account",
+      "action_type": "DISABLE_ACCOUNT",
+      "description": "Lock directory service credentials and revoke active Kerberos/OAuth sessions associated with anomalous authentication attempts.",
+      "applicable_attack_types": ["BruteForce", "Phishing", "Privilege Escalation"],
+      "applicable_asset_types": ["DomainController", "Server", "Workstation"],
+      "mitigation_strength": 90.0,
+      "containment_capability": 88.0,
+      "estimated_attack_stopping_probability": 0.92,
+      "simulated_command": "Disable-ADAccount -Identity {target_user_id}",
+      "target_entity": "user_account",
+      "operational_overhead": "MEDIUM",
+      "disruption_risk": "MEDIUM"
+    },
+    {
+      "strategy_id": "STRAT-MONITOR-ONLY",
+      "name": "Passive Telemetry & Enhanced Audit Logging",
+      "action_type": "MONITOR_ONLY",
+      "description": "Take no active containment action; increase audit verbosity, packet capture rate, and alert SOC analysts for supervisory observation.",
+      "applicable_attack_types": ["*"],
+      "applicable_asset_types": ["*"],
+      "mitigation_strength": 10.0,
+      "containment_capability": 10.0,
+      "estimated_attack_stopping_probability": 0.15,
+      "simulated_command": "tcpdump -i any host {source_ip} -w /var/log/soc/audit_{event_id}.pcap",
+      "target_entity": "flow_telemetry",
+      "operational_overhead": "LOW",
+      "disruption_risk": "NONE"
+    }
+  ]
+}
